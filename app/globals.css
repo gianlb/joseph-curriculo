@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #f7f6f3;
+  --color-paper-2: #f1efe9;
+  --color-navy: #35506d;
+  --color-navy-deep: #243a52;
+  --color-ink: #1f2a33;
+  --color-ink-soft: #5b6b76;
+  --color-copper: #c4815a;
+  --color-copper-soft: #e6c4ab;
+  --color-line: #dedad1;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-navy: var(--color-navy);
+  --color-navy-deep: var(--color-navy-deep);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-copper: var(--color-copper);
+  --color-copper-soft: var(--color-copper-soft);
+  --color-line: var(--color-line);
+
+  --font-display: "Georgia", "Iowan Old Style", "Palatino Linotype", "Source Serif 4", serif;
+  --font-sans: -apple-system, "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Hand-drawn circle path - animated via Framer Motion pathLength */
+
+
+/* Subtle grain / texture overlay */
+.grain {
+  position: relative;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(53, 80, 109, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--color-copper-soft);
+  color: var(--color-navy-deep);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-copper);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Testimonial carousel scroll snap */
+.testimonial-track {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.testimonial-track > * {
+  scroll-snap-align: start;
+}
+
+.testimonial-track::-webkit-scrollbar {
+  display: none;
+}
